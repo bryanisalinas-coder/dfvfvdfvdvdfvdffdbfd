@@ -1,0 +1,344 @@
+arréglame este código  <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lista de Cotejo - Trabajo Colaborativo</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(-45deg,#4facfe,#00f2fe,#43e97b,#38f9d7);
+    background-size:400% 400%;
+    animation:fondo 12s ease infinite;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:hidden;
+}
+
+@keyframes fondo{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Autor */
+.autor{
+    position:fixed;
+    top:15px;
+    left:15px;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    background:linear-gradient(135deg,#0d6efd,#00c6ff);
+    padding:10px 18px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.3);
+    z-index:1000;
+    animation:brillo 3s infinite;
+}
+
+@keyframes brillo{
+    50%{
+        transform:scale(1.05);
+    }
+}
+
+/* Fondo flotante */
+.iconos{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.icono{
+    position:absolute;
+    font-size:40px;
+    opacity:0.18;
+    animation:subir linear infinite;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(110vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+    }
+}
+
+.contenedor{
+    width:95%;
+    max-width:900px;
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+    position:relative;
+    z-index:10;
+}
+
+h1{
+    text-align:center;
+    color:#0d6efd;
+    margin-bottom:10px;
+}
+
+.subtitulo{
+    text-align:center;
+    color:#555;
+    margin-bottom:20px;
+}
+
+.equipo{
+    font-size:60px;
+    text-align:center;
+    margin-bottom:15px;
+    animation:flotar 3s infinite;
+}
+
+@keyframes flotar{
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#0d6efd;
+    color:white;
+    padding:12px;
+}
+
+td{
+    border-bottom:1px solid #ddd;
+    padding:12px;
+}
+
+tr:hover{
+    background:#f5f5f5;
+}
+
+.radio-group{
+    display:flex;
+    justify-content:center;
+}
+
+label{
+    cursor:pointer;
+    font-size:22px;
+}
+
+.resultado{
+    margin-top:25px;
+    text-align:center;
+}
+
+#puntaje{
+    font-size:30px;
+    color:#0d6efd;
+    font-weight:bold;
+}
+
+#mensaje{
+    margin-top:15px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.aprobado{
+    color:green;
+}
+
+.reprobado{
+    color:red;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:#0d6efd;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#084298;
+    transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="autor">👨‍💻 Autor: Bryan Salinas</div>
+
+<div class="iconos" id="iconos"></div>
+
+<div class="contenedor">
+
+<div class="equipo">🤝👨‍🏫👩‍🏫🤝</div>
+
+<h1>Lista de Cotejo</h1>
+<p class="subtitulo">Evaluación del Trabajo Colaborativo</p>
+
+<table>
+<tr>
+<th>N°</th>
+<th>Criterio</th>
+<th>Cumple 😊</th>
+<th>No Cumple 😢</th>
+</tr>
+
+<tbody id="tabla"></tbody>
+</table>
+
+<div class="resultado">
+<p>Puntaje obtenido:</p>
+<div id="puntaje">0 / 10</div>
+
+<div id="mensaje"></div>
+
+<button onclick="reiniciar()">🔄 Reiniciar Evaluación</button>
+</div>
+
+</div>
+
+<script>
+
+// Fondo dinámico
+const iconos = ["🤝","👥","📚","💡","🎯","👨‍🏫","👩‍🏫","🌟"];
+
+for(let i=0;i<30;i++){
+
+    const icono=document.createElement("div");
+    icono.classList.add("icono");
+
+    icono.innerHTML=
+    iconos[Math.floor(Math.random()*iconos.length)];
+
+    icono.style.left=Math.random()*100+"%";
+    icono.style.animationDuration=
+    (10+Math.random()*15)+"s";
+
+    icono.style.fontSize=
+    (25+Math.random()*35)+"px";
+
+    document.getElementById("iconos")
+    .appendChild(icono);
+}
+
+// Lista de cotejo
+const criterios = [
+"Participa activamente en las actividades del grupo.",
+"Escucha y respeta las opiniones de sus compañeros.",
+"Cumple con las tareas asignadas dentro del tiempo establecido.",
+"Aporta ideas y propuestas para el desarrollo del trabajo.",
+"Mantiene una actitud de cooperación y ayuda mutua.",
+"Se comunica de manera clara y respetuosa con el equipo.",
+"Asume responsabilidades y compromisos dentro del grupo.",
+"Contribuye a la solución de problemas o dificultades.",
+"Participa en la toma de decisiones del equipo.",
+"Colabora para alcanzar los objetivos comunes."
+];
+
+const tabla = document.getElementById("tabla");
+
+criterios.forEach((criterio,index)=>{
+
+tabla.innerHTML += `
+<tr>
+<td>${index+1}</td>
+<td>${criterio}</td>
+
+<td>
+<div class="radio-group">
+<label>
+<input type="radio" name="p${index}" value="1" onchange="calcular()">
+😊
+</label>
+</div>
+</td>
+
+<td>
+<div class="radio-group">
+<label>
+<input type="radio" name="p${index}" value="0" onchange="calcular()">
+😢
+</label>
+</div>
+</td>
+
+</tr>
+`;
+});
+
+function calcular(){
+
+let total=0;
+
+for(let i=0;i<criterios.length;i++){
+
+const seleccionado =
+document.querySelector(`input[name="p${i}"]:checked`);
+
+if(seleccionado){
+total += Number(seleccionado.value);
+}
+}
+
+document.getElementById("puntaje").textContent =
+`${total} / 10`;
+
+const mensaje =
+document.getElementById("mensaje");
+
+if(total >= 7){
+
+mensaje.innerHTML =
+"🏆 APROBADO - Sigue mejorando tu trabajo colaborativo.";
+mensaje.className = "aprobado";
+
+}else{
+
+mensaje.innerHTML =
+"📚 REPROBADO - Puedes mejorar tu participación y colaboración.";
+mensaje.className = "reprobado";
+}
+}
+
+function reiniciar(){
+
+document.querySelectorAll("input[type='radio']")
+.forEach(r => r.checked = false);
+
+document.getElementById("puntaje").textContent =
+"0 / 10";
+
+document.getElementById("mensaje").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
